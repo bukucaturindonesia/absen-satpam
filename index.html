@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>SiagaKantor - Absensi Satpam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <main class="access-shell">
+    <section class="access-panel">
+      <div class="brand brand-large">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <span>
+          <strong>SiagaKantor</strong>
+          <small>Absensi Satpam Online</small>
+        </span>
+      </div>
+
+      <div class="access-intro">
+        <span class="eyebrow">Sistem Kehadiran</span>
+        <h1>Pilih akses sesuai tugas Anda</h1>
+        <p>Catat kehadiran dengan lokasi dan selfie, atau kelola rekap melalui dashboard admin.</p>
+      </div>
+
+      <div class="role-grid">
+        <a class="role-option role-guard" href="login.html">
+          <span class="role-icon"><i data-lucide="scan-face"></i></span>
+          <span class="role-copy">
+            <strong>Masuk sebagai Satpam</strong>
+            <small>Absen masuk dan pulang dari HP</small>
+          </span>
+          <i data-lucide="arrow-right" class="role-arrow"></i>
+        </a>
+
+        <a class="role-option role-admin" href="admin.html">
+          <span class="role-icon"><i data-lucide="layout-dashboard"></i></span>
+          <span class="role-copy">
+            <strong>Masuk sebagai Admin</strong>
+            <small>Kelola satpam dan rekap absensi</small>
+          </span>
+          <i data-lucide="arrow-right" class="role-arrow"></i>
+        </a>
+      </div>
+
+      <div class="system-note">
+        <i data-lucide="lock-keyhole"></i>
+        <span>Data kehadiran tersimpan aman dan dapat dipantau secara realtime.</span>
+      </div>
+    </section>
+    <aside class="access-visual" aria-label="Ringkasan sistem">
+      <div class="visual-topbar">
+        <span class="live-dot"></span>
+        Sistem aktif
+      </div>
+      <div class="visual-content">
+        <span class="visual-icon"><i data-lucide="map-pin-check"></i></span>
+        <p>Lokasi, waktu, dan bukti selfie tercatat dalam satu langkah.</p>
+        <div class="visual-metrics">
+          <div><strong>GPS</strong><span>Terverifikasi</span></div>
+          <div><strong>Foto</strong><span>Tersimpan</span></div>
+          <div><strong>Rekap</strong><span>Otomatis</span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

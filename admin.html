@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Admin - SiagaKantor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <main id="adminLoginView" class="auth-shell">
+    <section class="auth-card">
+      <a class="back-link" href="index.html"><i data-lucide="arrow-left"></i> Kembali</a>
+      <div class="brand auth-brand">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <span><strong>SiagaKantor</strong><small>Portal Admin</small></span>
+      </div>
+      <div class="auth-heading">
+        <h1>Login administrator</h1>
+        <p>Gunakan akun admin Supabase yang telah dibuat.</p>
+      </div>
+      <div id="configNotice" class="notice notice-warning hidden" role="alert">
+        <i data-lucide="triangle-alert"></i>
+        <span>Supabase belum dikonfigurasi. Ikuti README atau buka dengan <strong>?demo=1</strong>.</span>
+      </div>
+      <form id="adminLoginForm" class="form-stack">
+        <label class="field">
+          <span>Email admin</span>
+          <span class="input-wrap"><i data-lucide="mail"></i><input id="adminEmail" type="email" autocomplete="email" placeholder="admin@perusahaan.com" required></span>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <span class="input-wrap">
+            <i data-lucide="lock-keyhole"></i>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+            <button class="icon-button password-toggle" type="button" aria-label="Tampilkan password" title="Tampilkan password"><i data-lucide="eye"></i></button>
+          </span>
+        </label>
+        <button class="button button-primary button-block button-large" type="submit"><i data-lucide="log-in"></i><span>Masuk ke Dashboard</span></button>
+      </form>
+    </section>
+  </main>
+
+  <div id="adminDashboard" class="admin-layout hidden">
+    <aside class="admin-sidebar">
+      <div class="brand sidebar-brand">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <span><strong>SiagaKantor</strong><small>Admin Console</small></span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Navigasi admin">
+        <button class="nav-item active" type="button" data-admin-view="attendance"><i data-lucide="clipboard-check"></i><span>Rekap Absensi</span></button>
+        <button class="nav-item" type="button" data-admin-view="guards"><i data-lucide="users"></i><span>Data Satpam</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-identity"><span class="avatar"><i data-lucide="user-round"></i></span><div><strong>Administrator</strong><small id="adminIdentity">-</small></div></div>
+        <button id="adminLogout" class="nav-item logout-item" type="button"><i data-lucide="log-out"></i><span>Keluar</span></button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button id="sidebarToggle" class="icon-button mobile-menu-button" type="button" aria-label="Buka menu" title="Buka menu"><i data-lucide="menu"></i></button>
+        <div><span class="eyebrow">Dashboard admin</span><h1 id="adminPageTitle">Rekap Absensi</h1></div>
+        <div class="topbar-date"><i data-lucide="calendar-days"></i><span id="adminToday">-</span></div>
+      </header>
+
+      <main class="admin-content">
+        <section id="attendanceAdminView" class="admin-view">
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon stat-blue"><i data-lucide="users"></i></span><div><span>Total Satpam</span><strong id="statTotalGuards">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon stat-green"><i data-lucide="circle-check-big"></i></span><div><span>Hadir</span><strong id="statPresent">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon stat-amber"><i data-lucide="clock-alert"></i></span><div><span>Terlambat</span><strong id="statLate">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon stat-gray"><i data-lucide="user-x"></i></span><div><span>Belum Absen</span><strong id="statAbsent">0</strong></div></article>
+          </div>
+
+          <section class="data-section">
+            <div class="data-toolbar">
+              <div class="segmented-control" aria-label="Jenis rekap">
+                <button class="active" type="button" data-report-mode="daily">Harian</button>
+                <button type="button" data-report-mode="monthly">Bulanan</button>
+              </div>
+              <div class="export-actions">
+                <button id="exportCsv" class="button button-secondary" type="button"><i data-lucide="file-down"></i><span>CSV</span></button>
+                <button id="exportExcel" class="button button-primary" type="button"><i data-lucide="sheet"></i><span>Excel</span></button>
+              </div>
+            </div>
+
+            <div class="filters-grid">
+              <label class="field compact-field" id="dailyDateField"><span>Tanggal</span><input id="filterDate" type="date"></label>
+              <label class="field compact-field hidden" id="monthDateField"><span>Bulan</span><input id="filterMonth" type="month"></label>
+              <label class="field compact-field"><span>Nama</span><input id="filterName" type="search" placeholder="Cari nama"></label>
+              <label class="field compact-field"><span>Shift</span><select id="filterShift"><option value="">Semua shift</option><option>Pagi</option><option>Siang</option><option>Malam</option></select></label>
+              <label class="field compact-field"><span>Status</span><select id="filterStatus"><option value="">Semua status</option><option>Hadir</option><option>Terlambat</option><option>Belum Absen</option><option>Pulang</option></select></label>
+              <button id="resetFilters" class="button button-secondary filter-reset" type="button"><i data-lucide="rotate-ccw"></i><span>Reset</span></button>
+            </div>
+
+            <div class="table-meta">
+              <div><h2 id="reportTitle">Rekap Harian</h2><p id="reportSubtitle">Memuat data...</p></div>
+              <button id="refreshAttendance" class="icon-button" type="button" aria-label="Muat ulang" title="Muat ulang"><i data-lucide="refresh-cw"></i></button>
+            </div>
+
+            <div class="table-wrap">
+              <table id="attendanceTable">
+                <thead id="attendanceTableHead"></thead>
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+              <div id="attendanceEmpty" class="empty-state hidden"><i data-lucide="inbox"></i><strong>Data tidak ditemukan</strong><span>Ubah filter atau pilih periode lain.</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="guardsAdminView" class="admin-view hidden">
+          <section class="data-section">
+            <div class="table-meta">
+              <div><h2>Daftar Satpam</h2><p>Tambah, perbarui, atau nonaktifkan akun satpam.</p></div>
+              <button id="addGuardButton" class="button button-primary" type="button"><i data-lucide="user-plus"></i><span>Tambah Satpam</span></button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama</th><th>Shift</th><th>Telepon</th><th>Status Akun</th><th class="align-right">Aksi</th></tr></thead>
+                <tbody id="guardsTableBody"></tbody>
+              </table>
+              <div id="guardsEmpty" class="empty-state hidden"><i data-lucide="users"></i><strong>Belum ada satpam</strong><span>Tambahkan data satpam pertama.</span></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="guardModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="guardModalTitle">
+    <div class="modal-backdrop" data-close-guard-modal></div>
+    <section class="modal-card form-modal-card">
+      <header class="modal-header">
+        <div><span class="eyebrow">Data petugas</span><h2 id="guardModalTitle">Tambah Satpam</h2></div>
+        <button class="icon-button" type="button" data-close-guard-modal aria-label="Tutup" title="Tutup"><i data-lucide="x"></i></button>
+      </header>
+      <form id="guardForm" class="form-stack">
+        <input id="guardEditId" type="hidden">
+        <label class="field"><span>Nama lengkap</span><input id="guardFormName" type="text" required></label>
+        <div class="form-row">
+          <label class="field"><span>Shift</span><select id="guardFormShift" required><option value="">Pilih shift</option><option>Pagi</option><option>Siang</option><option>Malam</option></select></label>
+          <label class="field"><span>Nomor telepon</span><input id="guardFormPhone" type="tel" placeholder="08xxxxxxxxxx"></label>
+        </div>
+        <label class="field"><span>PIN <small id="pinEditHint"></small></span><input id="guardFormPin" type="password" inputmode="numeric" maxlength="12"></label>
+        <label class="toggle-row"><span><strong>Akun aktif</strong><small>Satpam dapat login dan melakukan absensi.</small></span><input id="guardFormActive" type="checkbox" checked><span class="toggle-control"></span></label>
+        <div class="modal-actions horizontal-actions">
+          <button class="button button-secondary" type="button" data-close-guard-modal>Batal</button>
+          <button class="button button-primary" type="submit"><i data-lucide="save"></i><span>Simpan</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="photoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-backdrop" data-close-photo-modal></div>
+    <section class="modal-card photo-modal-card">
+      <header class="modal-header"><h2 id="photoModalTitle">Foto Selfie</h2><button class="icon-button" type="button" data-close-photo-modal aria-label="Tutup" title="Tutup"><i data-lucide="x"></i></button></header>
+      <img id="photoModalImage" alt="Foto selfie absensi">
+    </section>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
