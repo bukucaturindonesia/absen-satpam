@@ -1,7 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-export const SUPABASE_URL = "YOUR_SUPABASE_URL";
-export const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+export const SUPABASE_URL = "https://txyluujmnhfqpzsghfme.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_4xI2Fk6UBYCQFfkccbbGsw_rnw8sS-2";
 export const STORAGE_BUCKET = "attendance-selfies";
 
 export const isDemoMode = new URLSearchParams(window.location.search).get("demo") === "1";
